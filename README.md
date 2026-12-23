@@ -1,81 +1,51 @@
-# 🔍 AI-Powered Criminal Network Analysis System
+# AI-Powered Criminal Network Analysis System — Java Modules
 
-## 📌 Project Overview
+Spring Boot + MySQL starter backend implementing five modules:
+1. Authentication (registration and password hashing; login endpoint)
+2. Dashboard statistics
+3. Network analysis (graph data and connected groups)
+4. AI analysis (explainable recorded-connection indicators)
+5. Case management (cases, persons, relationships)
 
-The **AI-Powered Criminal Network Analysis System** is a web-based application designed to analyze and visualize relationships between individuals using Artificial Intelligence, Machine Learning, and Network Analysis.
+## Requirements
+- JDK 17+
+- Maven 3.8+
+- MySQL 8+
 
-The system helps investigators understand documented connections, identify connected groups, analyze unusual relationship patterns, and visualize networks through interactive graphs.
+## Setup
+1. Create database: `CREATE DATABASE criminal_network;`
+2. Configure environment variables `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`.
+3. Run: `mvn spring-boot:run`
+4. API base URL: `http://localhost:8080`
 
-It provides a centralized platform for managing investigation cases, person records, relationship data, and analytical reports.
+Hibernate creates/updates tables on startup for this academic starter.
 
-## 🎯 Objectives
+## Main API endpoints
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/dashboard/summary`
+- `GET /api/cases`, `POST /api/cases`
+- `PATCH /api/cases/{id}/status?status=OPEN`
+- `GET /api/persons`, `POST /api/persons`
+- `GET /api/relationships`, `POST /api/relationships`
+- `GET /api/network/graph`
+- `GET /api/network/groups`
+- `GET /api/ai/analyze`
 
-- Analyze relationships between individuals using network analysis.
-- Identify connected groups and relationship patterns.
-- Visualize networks through interactive graph representations.
-- Apply AI and Machine Learning techniques to detect unusual patterns.
-- Manage investigation cases and associated records.
-- Generate analytical reports to support investigation workflows.
+## Example JSON
+Register/login:
+`{"username":"admin","password":"ChangeMe123"}`
 
-## ✨ Key Features
+Create case:
+`{"title":"Sample investigation","referenceCode":"CASE-001","description":"Fictional academic sample"}`
 
-- **Secure Authentication:** Admin login, registration, and session management.
-- **Interactive Dashboard:** Overview of cases, person records, connections, and statistics.
-- **Person Management:** Add, update, and manage person records.
-- **Case Management:** Create and manage investigation cases.
-- **Criminal Network Analysis:** Explore documented relationships using interactive network graphs.
-- **AI-Based Analysis:** Identify unusual patterns and analyze network structures.
-- **Network Visualization:** Display connections using interactive graph visualization.
-- **Report Generation:** Generate and download investigation reports.
+Create person:
+`{"displayName":"Person A","referenceCode":"P-001","notes":"Fictional demo record"}`
 
-## 🛠️ Technologies Used
+Create relationship:
+`{"personAId":1,"personBId":2,"caseId":1,"relationshipType":"Documented association","sourceNote":"Fictional source reference"}`
 
-| Category | Technologies |
-|---|---|
-| Frontend | HTML, CSS, JavaScript, React.js |
-| Backend | Python, Flask |
-| Database | MySQL |
-| AI / ML | Scikit-learn |
-| Network Analysis | NetworkX |
-| Visualization | Cytoscape.js |
-| API | REST API |
+## Important security notes
+This is a development starter, not production-ready authentication. The login endpoint verifies BCrypt hashes but does not yet issue a secure session/JWT or enforce authorization on other endpoints. Add Spring Security, session/JWT handling, CSRF protections, rate limiting, audit logs, secret management, and HTTPS before deployment. Do not expose it to the public internet as-is.
 
-## 🏗️ System Architecture
-
-1. **Frontend Layer:** Provides the user interface and dashboard.
-2. **Backend Layer:** Handles application logic and API requests using Flask.
-3. **Database Layer:** Stores person records, cases, relationships, and analysis results.
-4. **AI Analysis Layer:** Processes recorded data to identify patterns and anomalies.
-5. **Visualization Layer:** Displays relationships and network structures interactively.
-
-## ⚙️ Working Process
-
-1. Admin logs into the application.
-2. Investigation cases and person records are added.
-3. Documented relationships are recorded.
-4. The system processes the available relationship data.
-5. NetworkX analyzes network structures and connected groups.
-6. AI techniques identify unusual patterns for further review.
-7. Cytoscape.js visualizes the relationships.
-8. Investigation reports are generated.
-
-## 📊 Expected Outcome
-
-The system provides an interactive platform for analyzing documented relationships and understanding complex network structures. It helps organize investigation information, identify patterns, and support data-driven investigation workflows.
-
-## 🚀 Future Enhancements
-
-- Advanced Machine Learning models.
-- Real-time data analytics.
-- Advanced network visualization.
-- Automated evidence management.
-- Enhanced report generation.
-- Role-based access and audit monitoring.
-
-## ⚠️ Disclaimer
-
-This project is developed for academic and educational purposes. It is an investigation-support prototype and does not determine criminal guilt or predict criminal behavior. All analytical results require human verification and appropriate evidence.
-
-## 👨‍💻 Project Domain
-
-**Artificial Intelligence | Machine Learning | Cybersecurity | Full Stack Web Development | Network Analysis**
+The AI endpoint currently reports transparent graph-degree counts; it is not a trained ML model, a criminality score, or a prediction. Use only lawful, authorized data. Network association is not proof of wrongdoing; require human verification.
